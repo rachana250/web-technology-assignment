@@ -1,0 +1,108 @@
+<!--Develop jQuery script (with HTML/CSS)  
+a) Appends the content at the end of the existing paragraph and list. 
+b) Change the state of the element with CSS style using animate() 
+method. 
+c) Change the color of any div that is animated. -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Program</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            background-color: lightgray;
+            font-family: Arial;
+        }
+
+        #box {
+            width: 100px;
+            height: 100px;
+            background-color: blue;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 8px;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <p>Name:Rachana S|USN:1BI25CS419</p>
+
+    <h2>jQuery Append and Animation</h2>
+
+    <!-- Paragraph -->
+    <p id="p">Hello</p>
+
+    <input type="text" id="text" placeholder="Enter text">
+    <button id="add">Append</button>
+
+    <br><br>
+
+    <!-- List -->
+    <ul id="list">
+        <li>HTML</li>
+        <li>CSS</li>
+    </ul>
+
+    <input type="text" id="item" placeholder="Enter list item">
+    <button id="addlist">Add List</button>
+
+    <br><br>
+
+    <!-- Animation -->
+    <button id="animate">Animate</button>
+
+    <div id="box"></div>
+
+    <script>
+        $(document).ready(function()
+        {
+            // a) Append content to paragraph
+            $("#add").click(function()
+            {
+                var x = $("#text").val();
+
+                if (x !== "")
+                {
+                    $("#p").append(" " + x);
+                    $("#text").val("");
+                }
+            });
+
+            // a) Append content to list
+            $("#addlist").click(function()
+            {
+                var x = $("#item").val();
+
+                if (x !== "")
+                {
+                    $("#list").append("<li>" + x + "</li>");
+                    $("#item").val("");
+                }
+            });
+
+            // b) Animate the div
+            // c) Change color of animated div
+            $("#animate").click(function()
+            {
+                $("#box").animate({
+                    left: '250px',
+                    width: '150px',
+                    height: '150px'
+                }, 1000, function()
+                {
+                    $(this).css("background-color", "red");
+                });
+            });
+
+        });
+    </script>
+
+</body>
+</html>
